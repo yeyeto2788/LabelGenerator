@@ -3,7 +3,6 @@ import math
 import os
 import platform
 
-
 # Millimeters per pixel
 MM_PER_PIXEL = 0.2645833333
 

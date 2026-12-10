@@ -13,7 +13,6 @@ from label_generator.constants import MM_PER_PIXEL
 from label_generator.controller import generate_label
 from label_generator.controller import generate_labels_from_csv
 
-
 logger = logging.getLogger()
 
 __CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])

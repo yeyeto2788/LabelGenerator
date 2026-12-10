@@ -72,7 +72,7 @@ poetry build
 In order to build the docker image you need to execute the following commands
 
 ```console
-GENERATOR_VERSION=$(python -c "import pkg_resources;print(pkg_resources.get_distribution('label_generator').version)")
+GENERATOR_VERSION=$(poetry version -s)
 docker build --tag label_generator:$GENERATOR_VERSION .
 ```
 
@@ -112,11 +112,7 @@ docker run --rm  -v $PWD/output:/tmp label_generator:$GENERATOR_VERSION --from_c
 
 ## Notes :bookmark_tabs:
 
-- Export the `setup.py` if changes are applied to the script
-  ```console
-  poetry build
-  tar -xvf dist/*.tar.gz --wildcards --no-anchored '*/setup.py' --strip=1
-  ```
+- The Docker image installs the package from `pyproject.toml` with `pip install .`, so there is no `setup.py` to export.
 
 ---
 

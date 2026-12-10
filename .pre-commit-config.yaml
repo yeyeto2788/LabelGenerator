@@ -1,5 +1,5 @@
 fail_fast: true
-default_stages: [commit, push, commit-msg]
+default_stages: [pre-commit, pre-push, commit-msg]
 
 repos:
   # - repo: local
@@ -77,7 +77,7 @@ repos:
         always_run: true
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.0.1
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
         always_run: true

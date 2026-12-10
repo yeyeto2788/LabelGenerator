@@ -1,44 +1,43 @@
-[tool.poetry]
+[project]
 name = "label_generator"
 version = "0.1.0"
 description = "Label generator for label printers"
-authors = ["Juan Biondi"]
+authors = [{ name = "Juan Biondi" }]
 license = "MIT"
+requires-python = ">=3.11,<4.0"
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
-  "",
-  "",
-  "",
 ]
+dependencies = [
+    "click (>=8.5.1,<9.0.0)",
+    "Pillow (>=13.0.0,<14.0.0)",
+    "qrcode[pil] (>=8.2,<9.0)",
+]
+
+[project.scripts]
+label_generator = "label_generator.cli:main_cli"
+
+[tool.poetry]
 packages = [
     { include = "label_generator" },
 ]
 
-[tool.poetry.scripts]
-label_generator = "label_generator.cli:main_cli"
-
-[tool.poetry.dependencies]
-python = "^3.8"
-click = "^8.0.1"
-Pillow = "^10.3.0"
-qrcode = {extras = ["pil"], version = "^7.2"}
-
-[tool.poetry.dev-dependencies]
-black = "^24.3"
-isort = "^5.9.3"
-flake8 = "^3.9.2"
-pytest = "^6.2.4"
-pre-commit = "^2.13.0"
-bandit = "^1.7.0"
+[tool.poetry.group.dev.dependencies]
+black = "^26.12.0"
+isort = "^9.0.2"
+flake8 = "^7.5.0"
+pytest = "^9.2.0"
+pre-commit = "^4.7.0"
+bandit = "^1.9.4"
 
 
 [tool.black]
 line-length = 120
-target-version = ['py38']
+target-version = ['py311']
 include = '\.pyi?$'
 exclude = '''
 /(
@@ -58,7 +57,6 @@ profile = "black"
 force_single_line = true
 atomic = true
 include_trailing_comma = true
-lines_after_imports = 2
 lines_between_types = 1
 use_parentheses = true
 src_paths = ["label_generator", "tests"]
@@ -67,5 +65,5 @@ filter_files = true
 known_first_party = "label_generator"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

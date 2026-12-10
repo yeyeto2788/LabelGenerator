@@ -1,10 +1,9 @@
 # Based image seleceted because of debian.
-FROM python:3.8-buster
+FROM python:3.13-slim-bookworm
 
 # Add all files from the repository.
 COPY ./label_generator /code/label_generator
-COPY ./requirements.txt /code/requirements.txt
-COPY ./setup.py /code/setup.py
+COPY ./pyproject.toml /code/pyproject.toml
 
 # Set working directory to the one we've just copied.
 WORKDIR /code
@@ -15,10 +14,8 @@ RUN wget --quiet https://assets.ubuntu.com/v1/0cef8205-ubuntu-font-family-0.83.z
     unzip ./0cef8205-ubuntu-font-family-0.83.zip &&\
     rm ./0cef8205-ubuntu-font-family-0.83.zip
 # Update pip and install dependencies
-RUN pip3 install --upgrade pip &&\ 
-    pip3 install poetry &&\
-    pip3 install -r requirements.txt &&\
-    python3 ./setup.py install
+RUN pip3 install --upgrade pip &&\
+    pip3 install .
 
 # Define the entrypoint
 ENTRYPOINT ["python3", "label_generator/cli.py", "--font", "./ubuntu-font-family-0.83/UbuntuMono-B.ttf"]

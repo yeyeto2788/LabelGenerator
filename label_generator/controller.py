@@ -12,7 +12,6 @@ from PIL import ImageDraw
 from PIL import ImageFont
 from PIL import ImageOps
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -59,7 +58,7 @@ def generate_label(text: str, output: str, font: str, qr_data: str, label_size: 
         qr.add_data(qr_data)
         qr.make(fit=True)
 
-        qr_img = qr.make_image(fill_color="black", back_color="white")
+        qr_img = qr.make_image(fill_color="black", back_color="white").get_image()
         qr_width, qr_height = qr_img.size
         logger.debug(f"QR generated with width: '{qr_width}' and height height: '{qr_height}'")
 
@@ -90,7 +89,8 @@ def generate_label(text: str, output: str, font: str, qr_data: str, label_size: 
         image_font = ImageFont.truetype(font, size=font_size)
         image_text = "\n".join(textwrap.wrap(text, width=max_characters))
 
-        text_width, text_height = drawing.textsize(image_text, font=image_font)
+        left, top, right, bottom = drawing.multiline_textbbox((0, 0), image_text, font=image_font)
+        text_width, text_height = right - left, bottom - top
 
         max_label_width = size[0] - (padding // 2)
         max_label_height = label_height - padding
@@ -103,7 +103,7 @@ def generate_label(text: str, output: str, font: str, qr_data: str, label_size: 
             logger.debug(f"Total characters of the string: '{len(text)}'")
             # Try centering the text
             drawing.text(
-                (border_pixels, (label_height - text_height) // 2),
+                (border_pixels, (label_height - text_height) // 2 - top),
                 image_text,
                 font=image_font,
                 fill="black",
