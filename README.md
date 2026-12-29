@@ -108,6 +108,12 @@ docker run --rm  -v $PWD/output:/tmp label_generator:$GENERATOR_VERSION --from_c
 
 ![Labels generated from csv file](./docs/images/sample_csv_execution.png)
 
+An example CSV file with labels both with and without QR codes is available at [`examples/labels_example.csv`](./examples/labels_example.csv). It can be used directly with `--from_csv`:
+
+```console
+python ./label_generator/cli.py --from_csv examples/labels_example.csv -o ./label.png
+```
+
 ---
 
 ## Notes :bookmark_tabs:
